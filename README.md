@@ -49,6 +49,7 @@ Everything is organized by topic (`git/`, `node/`, `zsh/`, `herdr/`, …):
   | `.bash_it` | `~/.bash_it` |
   | `vim/` | `~/.config/nvim` |
   | `kitty/kitty.conf` | `~/.config/kitty/kitty.conf` |
+  | `ghostty/config.ghostty` | `~/.config/ghostty/config.ghostty` |
   | `herdr/config.toml` | `~/.config/herdr/config.toml` (by `herdr/install.sh`) |
 
 ## conventions for cross-OS changes

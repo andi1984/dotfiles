@@ -67,6 +67,7 @@ for pair in \
   ".fzf.bash:fzf/fzf.bash.symlink" \
   ".config/nvim:vim" \
   ".config/kitty/kitty.conf:kitty/kitty.conf" \
+  ".config/ghostty/config.ghostty:ghostty/config.ghostty" \
   ".config/herdr/config.toml:herdr/config.toml"
 do
   link="$sandbox/${pair%%:*}" want="$root/${pair#*:}"
