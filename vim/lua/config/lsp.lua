@@ -130,11 +130,12 @@ vim.lsp.config('kotlin_lsp', {
   cmd = { 'intellij-server', '--stdio' },
 })
 
--- TypeScript / JavaScript / Vue
+-- TypeScript / JavaScript / Vue / Svelte
 --
 --   project TypeScript < 7 (or none) -> vtsls (wraps tsserver; also serves Vue)
 --   project TypeScript >= 7          -> tsc --lsp (native TS 7 server, no tsserver)
 --   Deno projects                    -> denols (both configs exclude Deno roots)
+--   .svelte files                    -> svelte (svelteserver, bundles its own TS)
 --
 -- The version comes from the nearest node_modules/typescript/package.json.
 local function ts_major(bufnr)
@@ -170,6 +171,14 @@ vim.lsp.config('vtsls', {
             languages = { 'vue' },
             configNamespace = 'typescript',
           },
+          {
+            -- .ts/.js files importing .svelte components: go-to-definition,
+            -- references and rename across the boundary
+            name = 'typescript-svelte-plugin',
+            location = vim.fn.stdpath('data')
+              .. '/mason/packages/svelte-language-server/node_modules/typescript-svelte-plugin',
+            enableForWorkspaceTypeScriptVersions = true,
+          },
         },
       },
     },
@@ -194,6 +203,6 @@ vim.lsp.config('tsc', {
 -- eslint: vscode-eslint-language-server (mason `eslint-lsp`); lspconfig only
 -- starts it in projects with an eslint config.
 vim.lsp.enable({
-  'rust_analyzer', 'denols', 'basedpyright', 'ruff', 'gopls', 'vue_ls', 'vtsls', 'tsc',
+  'rust_analyzer', 'denols', 'basedpyright', 'ruff', 'gopls', 'vue_ls', 'svelte', 'vtsls', 'tsc',
   'tailwindcss', 'eslint', 'jdtls', 'kotlin_lsp',
 })

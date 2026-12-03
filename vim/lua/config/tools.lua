@@ -9,7 +9,7 @@ local M = {}
 
 -- nvim-treesitter (main) parsers
 M.parsers = {
-  "typescript", "javascript", "tsx", "vue", "html", "css", "scss",
+  "typescript", "javascript", "tsx", "vue", "svelte", "html", "css", "scss",
   "lua", "vim", "vimdoc", "query",
   "go", "rust", "python", "java", "kotlin",
   "json", "yaml", "toml", "markdown", "markdown_inline",
@@ -23,6 +23,7 @@ M.mason = {
   -- language servers
   "vtsls",
   "vue-language-server",
+  "svelte-language-server", -- also ships typescript-svelte-plugin for vtsls
   "eslint-lsp",
   "tailwindcss-language-server",
   { "gopls", needs = "go" },

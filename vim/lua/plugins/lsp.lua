@@ -95,6 +95,7 @@ return {
           typescriptreact = prettier,
           css = prettier,
           vue = prettier,
+          svelte = prettier, -- needs prettier-plugin-svelte in the project
           rust = { "rustfmt" },
           go = { "goimports", "gofmt", stop_after_first = true },
           python = python_formatters,

@@ -285,3 +285,4 @@ fi
 # <<< railway initialize <<<
 
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
+. "$HOME/.cargo/env"

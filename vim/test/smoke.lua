@@ -89,6 +89,7 @@ for _, case in ipairs({
   { "lua", "hl/a.lua", "local x = 1" },
   { "typescript", "hl/a.ts", "const x: number = 1" },
   { "python", "hl/a.py", "x = 1" },
+  { "svelte", "hl/a.svelte", '<script lang="ts">let x: number = 1</script>\n<p>{x}</p>' },
 }) do
   local buf = open(fixture(case[2], case[3]))
   check("treesitter highlight: " .. case[1], vim.treesitter.highlighter.active[buf] ~= nil)
@@ -126,6 +127,11 @@ attach_case("TypeScript -> vtsls", "vtsls", {
   ["ts/package-lock.json"] = "{}",
   ["ts/main.ts"] = "const x: number = 1",
 }, { "vtsls" })
+attach_case("Svelte -> svelte", "svelteserver", {
+  ["svelte/package.json"] = "{}",
+  ["svelte/package-lock.json"] = "{}",
+  ["svelte/main.svelte"] = '<script lang="ts">let x: number = 1</script>\n<p>{x}</p>',
+}, { "svelte" })
 attach_case("Python -> basedpyright + ruff", "basedpyright-langserver", {
   ["py/pyproject.toml"] = "[project]\nname = 't'",
   ["py/main.py"] = "x = 1",

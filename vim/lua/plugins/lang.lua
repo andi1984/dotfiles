@@ -2,13 +2,13 @@
 return {
   {
     "mattn/emmet-vim",
-    ft = { "html", "css", "javascript", "javascriptreact", "typescript", "typescriptreact", "vue", "astro" },
+    ft = { "html", "css", "javascript", "javascriptreact", "typescript", "typescriptreact", "vue", "svelte", "astro" },
   },
   {
     -- Rename the paired tag while editing one (like tagalong). Auto-closing
     -- stays off (it was disabled in the old TS setup too).
     "windwp/nvim-ts-autotag",
-    ft = { "html", "xml", "javascriptreact", "typescriptreact", "vue", "astro" },
+    ft = { "html", "xml", "javascriptreact", "typescriptreact", "vue", "svelte", "astro" },
     opts = {
       opts = {
         enable_close = false,
