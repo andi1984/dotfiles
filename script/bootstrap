@@ -180,6 +180,7 @@ install_dotfiles () {
   link_file "$DOTFILES_ROOT/.bashrc" "$HOME/.bashrc"
   link_file "$DOTFILES_ROOT/vim" "${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
   link_file "$DOTFILES_ROOT/kitty/kitty.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/kitty/kitty.conf"
+  link_file "$DOTFILES_ROOT/ghostty/config.ghostty" "${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/config.ghostty"
   if [ -f "$DOTFILES_ROOT/.bash_it/bash_it.sh" ]
   then
     link_file "$DOTFILES_ROOT/.bash_it" "$HOME/.bash_it"

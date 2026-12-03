@@ -1,0 +1,84 @@
+# Ghostty config: https://ghostty.org/docs/config
+# Linked to ~/.config/ghostty/config.ghostty by script/bootstrap.
+# List options: `ghostty +show-config --default --docs`
+# Check this file: `ghostty +validate-config`
+# Reload a running Ghostty: ctrl+shift+, (Linux) / cmd+shift+, (macOS)
+
+# --- font ------------------------------------------------------------------
+# Same font as kitty; Ghostty falls back to its built-in font if it's missing.
+font-family = MonoLisa Variable
+font-feature = +calt
+font-feature = +liga
+font-feature = +zero
+font-feature = +ss02
+font-size = 20
+adjust-cell-height = 10%
+
+# --- theme -----------------------------------------------------------------
+# Follows the system light/dark setting. Everforest is the closest shipped
+# theme to the evergarden colorscheme used in Neovim.
+# `ghostty +list-themes` previews all of them.
+theme = light:Everforest Light Med,dark:Everforest Dark Hard
+# Everforest maps ANSI black to a mid grey, so black-on-green bars (tmux's
+# default status line) turn grey-on-green. 3 = WCAG AA for large text:
+# Ghostty darkens or lightens text that falls below it.
+minimum-contrast = 3
+
+# --- window ----------------------------------------------------------------
+window-padding-x = 10
+window-padding-y = 8
+window-padding-balance = true
+window-padding-color = extend
+window-save-state = always
+window-inherit-working-directory = true
+confirm-close-surface = false
+unfocused-split-opacity = 0.85
+
+# macOS only, ignored elsewhere.
+macos-titlebar-style = tabs
+macos-option-as-alt = true
+
+# Linux (GTK) only, ignored elsewhere.
+gtk-titlebar = true
+gtk-wide-tabs = false
+
+# --- cursor & mouse --------------------------------------------------------
+cursor-style = bar
+cursor-style-blink = false
+# Keep the cursor shape the program asks for (e.g. block in Neovim normal mode).
+shell-integration-features = no-cursor
+mouse-hide-while-typing = true
+copy-on-select = clipboard
+
+# --- scrollback ------------------------------------------------------------
+# In bytes, per terminal.
+scrollback-limit = 50000000
+
+# --- clipboard -------------------------------------------------------------
+clipboard-read = ask
+clipboard-paste-protection = true
+clipboard-trim-trailing-spaces = true
+
+# --- keybindings -----------------------------------------------------------
+# The defaults stay; herdr owns ctrl+b, so nothing here uses it.
+# `ghostty +list-keybinds` shows the full set.
+
+# Move between splits vim-style. New splits: ctrl+shift+o / ctrl+shift+e,
+# zoom: ctrl+shift+enter (defaults). ctrl+shift+j replaces the default
+# write_screen_file:paste.
+keybind = ctrl+shift+h=goto_split:left
+keybind = ctrl+shift+j=goto_split:bottom
+keybind = ctrl+shift+k=goto_split:top
+keybind = ctrl+shift+l=goto_split:right
+
+# Jump between shell prompts (needs shell integration, on by default).
+keybind = ctrl+shift+up=jump_to_prompt:-1
+keybind = ctrl+shift+down=jump_to_prompt:1
+
+# Drop-down terminal from anywhere (macOS; on Linux needs a global shortcut portal).
+keybind = global:ctrl+grave_accent=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-animation-duration = 0.15
+
+# Machine-specific overrides (font size on a HiDPI screen, ...), not committed.
+config-file = ?local.ghostty
