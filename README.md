@@ -63,6 +63,9 @@ Everything is organized by topic (`git/`, `node/`, `zsh/`, `herdr/`, …):
   macOS-only steps such as `macos/set-defaults.sh` or Homebrew.
 - **Machine-specific settings and secrets go in `~/.localrc`**, which both
   shells source and which is never committed.
+  Ghostty's equivalent is `local.ghostty` next to the linked config; it can pull
+  in a committed profile, e.g. `ghostty/macos-german.ghostty` for a Mac with
+  the German layout (Option types `@`, `[`, `{`, `|`, `~` there).
 - **POSIX `sh` for installers**, `bash` for `script/*`. macOS ships bash 3.2,
   so avoid bash 4+ features in anything that might run under `/bin/bash`.
 
