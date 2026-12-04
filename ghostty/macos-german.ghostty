@@ -1,0 +1,13 @@
+# Overrides for a Mac with the German keyboard layout. Loaded after
+# config.ghostty, so anything set here wins.
+#
+# Enable on a machine by putting this line in the local.ghostty that sits
+# next to the linked config (macOS: ~/Library/Application Support/com.mitchellh.ghostty/):
+#   config-file = ~/dev/dotfiles/ghostty/macos-german.ghostty
+
+# The German layout types symbols with Option: @ ⌥L, € ⌥E, [ ] ⌥5/⌥6,
+# { } ⌥8/⌥9, | ⌥7, ~ ⌥N, \ ⇧⌥7. config.ghostty turns both Option keys into
+# Alt, which eats those. Only the right one is Alt here: left Option types
+# symbols, right Option still sends Alt to Neovim and the shell (alt+b, ...).
+# Set to false if right Option should type symbols too.
+macos-option-as-alt = right
